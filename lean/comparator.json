@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StanleyInjection.switch_lemma",
+    "StanleyInjection.phi_exists_unique",
+    "StanleyInjection.phi_injective",
+    "StanleyInjection.image_test",
+    "StanleyInjection.missed_iff",
+    "StanleyInjection.defect_eq_card_missed",
+    "StanleyInjection.stanley_inequality",
+    "StanleyInjection.equality_cases",
+    "StanleyInjection.largest_admissible",
+    "StanleyInjection.missed_iff_rectangles",
+    "StanleyInjection.missed_iff_certificate_graph",
+    "StanleyInjection.defect_lower_bound",
+    "StanleyInjection.rank_inequality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

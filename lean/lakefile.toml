@@ -1,0 +1,32 @@
+name = "StanleySwitch"
+version = "0.1.0"
+defaultTargets = ["StanleySwitch", "Solution"]
+lintDriver = "batteries/runLinter"
+
+# The options that Mathlib builds with, including its standard set of style linters.
+[leanOptions]
+autoImplicit = false
+pp.unicode.fun = true
+weak.linter.mathlibStandardSet = true
+# Mathlib's header linter asks for Mathlib's Apache-2.0 header. This project is under the MIT
+# license, and its files carry the MIT header instead.
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "StanleySwitch"
+
+# The statements, for `lake comparator`. This file has `sorry` in place of every proof, so it is
+# not a default target; `lake comparator` builds it.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+# The proofs of the statements in `Challenge.lean`.
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata for the Palomar registry of Lean-verified mathematics, in the format
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml).
+version: "v0.4"
+
+project:
+  name: "An injection for Stanley's inequality"
+  description: >-
+    A formalization of the switch, a procedure on pairs of linear extensions of a finite poset,
+    and of the explicit injection that it gives for Stanley's inequality on linear extensions.
+    Let x be an element of a finite poset and a_k the number of linear extensions in which x is
+    in position k. The formalization proves the Switch Lemma (the switch is well defined, keeps
+    the columns of the marked letters, is an involution, and obeys column bounds), that the map
+    Phi defined by the switch is an injection from E_{k-1} x E_{k+1} to E_k x E_k, the test for
+    its image, the description of the missed pairs by their marks, that the defect
+    a_k^2 - a_{k-1} a_{k+1} is the number of missed pairs, and Stanley's inequality
+    a_k^2 >= a_{k-1} a_{k+1}. It also proves the cases of equality (Shenfeld and van Handel),
+    the description of the missed pairs without the switch by admissible sets and by
+    certificate graphs, a lower bound for the defect, and Virtanen's rank inequality. The
+    running-time and #P claims of the paper are not formalized.
+  authors: ["Ho Boon Suan"]
+  responsible_maintainers: ["Ho Boon Suan"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["06A07", "05A20"]
+
+sources:
+  - title: "An injection for Stanley's inequality"
+    type: paper
+    location: "Unpublished manuscript, version of December 18, 2026"
+    relationship: formalizes
+    note: >-
+      Sections 2 to 7: Definitions 2.1, 2.3, 4.1, and 6.1, Lemmas 2.2 and 6.2, Theorem 2.5
+      with the statements of Section 3 used in its proof, Remark 2.6, Propositions 4.2, 4.4,
+      and 4.5, Theorems 1.2 and 1.3 without the running times, Theorems 1.5, 5.1, 6.3, 6.5,
+      and 6.9, Remark 6.4, Theorem 7.1, and Theorem 7.2 without the claims on polynomial time
+      and #P.
+  - title: "Two combinatorial applications of the Aleksandrov-Fenchel inequalities"
+    authors: ["Richard P. Stanley"]
+    type: paper
+    location: "Journal of Combinatorial Theory, Series A 31 (1981), 56-65"
+    relationship: background
+    note: "The original proof of Stanley's inequality, by the Aleksandrov-Fenchel inequalities."
+
+status:
+  scope: >-
+    Sections 2 to 7 of the paper. Not formalized: the running times in Theorem 1.3(a) and
+    (b), Corollary 1.4 (membership in #P), the claims on polynomial time and #P in
+    Theorem 7.2, Remarks 4.3, 6.6, 6.10, and 6.11, Examples 6.7 and 6.8, and Section 8
+    (remarks and open questions).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: StanleyInjection.switch_lemma
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.phi_exists_unique
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.phi_injective
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.image_test
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.missed_iff
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.defect_eq_card_missed
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.stanley_inequality
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.equality_cases
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.largest_admissible
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.missed_iff_rectangles
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.missed_iff_certificate_graph
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.defect_lower_bound
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StanleyInjection.rank_inequality
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code in the Claude desktop app, with a shell and the Lean toolchain. The model
+        wrote all Lean files, compiled them, and repaired them from the compiler's messages.
+      prompting_notes: >-
+        The author asked for a formalization of the paper of Mathlib quality, with comments
+        that tie each definition and statement to the paper. The model designed the
+        definitions and the structure of the library. Claude Opus 5.5 replaced Claude Fable 5.2
+        midway, made the corrections found by the review below, and wrote Challenge.lean and
+        Solution.lean. Claude Fable 5.2 then removed a theorem that the author cut from the
+        paper (several prescribed positions) and formalized the new Remark 2.6.
+  notes: >-
+    The mathematics of the paper was developed with AI assistance; the statement on AI use in
+    the paper describes it.
+
+fidelity:
+  divergences: >-
+    (1) Columns of rows are counted from 0; positions of linear extensions in Challenge.lean
+    are counted from 1, as in the paper. (2) The statements hold for every k; the paper assumes
+    1 < k < n, and the sets E_k are empty for positions that do not exist. The same holds for
+    Theorems 1.5, 6.3, 6.5, and 6.9; Theorem 7.1 drops the hypothesis j <= n. (3) The definitions
+    in Challenge.lean describe the trial exchange, the rows with a blank, and the map Phi by
+    their defining properties rather than by a construction; the library constructs them, and
+    Solution.lean proves that the two agree. (4) In Theorem 6.9, "the first |I_w| letters of U
+    are the letters of I_w" is stated as "every letter z <= w is to the left of every other
+    letter". (5) A certificate graph is a finite set of vertices with a finite set of arrows;
+    "no directed cycles" says that no vertex can be reached from itself along arrows. (6) The
+    switch of the paper has one initial mark x, and its Switch Lemma has the hypothesis
+    A(x) <= B(x). Here the switch starts with any finite set S of initial marks, and the Switch
+    Lemma has the hypothesis A(s) <= B(s) for every s in S; the paper's statement is the case
+    S = {x}.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    An independent Claude Opus 5.5 agent compared every definition and statement of the
+    library for Sections 2 to 4 with the paper, and a second one compared the statements of
+    Challenge.lean for Sections 5 to 7 with the paper; their findings were corrected. The
+    formalization of Remark 2.6 (StanleySwitch/Symmetry.lean) and the changes that followed
+    the cut of the theorem on several prescribed positions were made after these reviews and
+    have not been reviewed. No human has reviewed the formalization yet.
+
+alignment:
+  namespace: StanleyInjection
+  statements:
+    - source: "Theorem 2.5 (Switch Lemma)"
+      lean: StanleyInjection.switch_lemma
+      module: Challenge
+      status: formalized
+    - source: "Theorem 1.3 and Proposition 4.2 (the injection), without the running times"
+      lean: StanleyInjection.phi_exists_unique
+      module: Challenge
+      status: formalized
+    - source: "Theorem 1.3 and Proposition 4.2 (the injection is injective)"
+      lean: StanleyInjection.phi_injective
+      module: Challenge
+      status: formalized
+    - source: "Proposition 4.4 (Test for the image)"
+      lean: StanleyInjection.image_test
+      module: Challenge
+      status: formalized
+    - source: "Proposition 4.5 (Missed pairs)"
+      lean: StanleyInjection.missed_iff
+      module: Challenge
+      status: formalized
+    - source: "Section 1.4 (the defect counts the missed pairs)"
+      lean: StanleyInjection.defect_eq_card_missed
+      module: Challenge
+      status: formalized
+    - source: "Theorem 1.2 (Stanley's inequality)"
+      lean: StanleyInjection.stanley_inequality
+      module: Challenge
+      status: formalized
+    - source: "Theorem 5.1 (Cases of equality; Shenfeld and van Handel)"
+      lean: StanleyInjection.equality_cases
+      module: Challenge
+      status: formalized
+    - source: "Theorem 6.3 (The marks, without the switch)"
+      lean: StanleyInjection.largest_admissible
+      module: Challenge
+      status: formalized
+    - source: "Theorem 1.5 (Which pairs are missed)"
+      lean: StanleyInjection.missed_iff_rectangles
+      module: Challenge
+      status: formalized
+    - source: "Theorem 6.5 (Certificate graph)"
+      lean: StanleyInjection.missed_iff_certificate_graph
+      module: Challenge
+      status: formalized
+    - source: "Theorem 6.9 (Lower bound for the defect)"
+      lean: StanleyInjection.defect_lower_bound
+      module: Challenge
+      status: formalized
+    - source: "Theorem 7.1 (Rank inequality; Virtanen)"
+      lean: StanleyInjection.rank_inequality
+      module: Challenge
+      status: formalized
+    - source: "Theorem 1.3(a), (b), Corollary 1.4, and the claims on polynomial time and #P in Theorem 7.2"
+      status: not-formalized

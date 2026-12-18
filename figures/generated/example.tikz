@@ -1,0 +1,37 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[line width=0.6pt] (0,0)--(0,2.0);
+  \fill (0.00,0.00) circle (2.2pt);
+  \node[left=3pt,lab] at (0.00,0.00) {$a$};
+  \fill (0.00,1.00) circle (2.2pt);
+  \node[left=3pt,lab] at (0.00,1.00) {$x$};
+  \fill (0.00,2.00) circle (2.2pt);
+  \node[left=3pt,lab] at (0.00,2.00) {$y$};
+  \fill (1.10,0.00) circle (2.2pt);
+  \node[above=3pt,lab] at (1.10,0.00) {$b$};
+  \fill (2.00,0.00) circle (2.2pt);
+  \node[above=3pt,lab] at (2.00,0.00) {$c$};
+  \draw[line width=0.6pt] (5.40,0)--(10.20,0);
+  \draw[line width=0.6pt] (5.40,0)--(5.40,2.35);
+  \draw[line width=0.5pt] (5.40,0.000)--(5.31,0.000);
+  \node[left=2pt,font=\footnotesize] at (5.35,0.000) {$0$};
+  \draw[line width=0.5pt] (5.40,1.000)--(5.31,1.000);
+  \node[left=2pt,font=\footnotesize] at (5.35,1.000) {$4$};
+  \draw[line width=0.5pt] (5.40,2.000)--(5.31,2.000);
+  \node[left=2pt,font=\footnotesize] at (5.35,2.000) {$8$};
+  \node[above,font=\small] at (5.40,2.35) {$a_k$};
+  \node[above=1pt] at (5.875,0.000) {$0$};
+  \node[below=2pt] at (5.875,0) {$1$};
+  \filldraw[fill=black!10,line width=0.6pt] (6.565,0) rectangle (7.085,1.500);
+  \node[above=1pt] at (6.825,1.500) {$6$};
+  \node[below=2pt] at (6.825,0) {$2$};
+  \filldraw[fill=black!10,line width=0.6pt] (7.515,0) rectangle (8.035,2.000);
+  \node[above=1pt] at (7.775,2.000) {$8$};
+  \node[below=2pt] at (7.775,0) {$3$};
+  \filldraw[fill=black!10,line width=0.6pt] (8.465,0) rectangle (8.985,1.500);
+  \node[above=1pt] at (8.725,1.500) {$6$};
+  \node[below=2pt] at (8.725,0) {$4$};
+  \node[above=1pt] at (9.675,0.000) {$0$};
+  \node[below=2pt] at (9.675,0) {$5$};
+  \node[font=\small] at (7.78,-0.85) {position $k$ of $x$};
+  \node[font=\small] at (1.0,-0.85) {the poset $P$};
+\end{tikzpicture}

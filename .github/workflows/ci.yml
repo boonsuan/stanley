@@ -1,0 +1,69 @@
+# The checks that run on every push and pull request.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python tests (${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Python 3.9 is the oldest supported version; the newest runner image
+          # no longer offers it.
+          - python: "3.9"
+            os: ubuntu-24.04
+          - python: "3.14"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Quick tests
+        run: python -m unittest -v
+
+  lean:
+    name: Lean build and linters
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+          build-args: "--wfail"
+          lint: true
+      - name: No sorry outside Challenge.lean
+        working-directory: lean
+        run: |
+          if grep -rnw --include='*.lean' -e sorry -e admit StanleySwitch StanleySwitch.lean Solution.lean; then
+            echo "error: sorry or admit found"; exit 1
+          fi
+
+  verify:
+    name: Comparator and axiom audit (sandboxed, six kernels)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          # Ubuntu forbids the unprivileged user namespaces that bubblewrap needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Comparator and lake check
+        run: lean/scripts/verify.sh

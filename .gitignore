@@ -1,0 +1,16 @@
+__pycache__/
+.DS_Store
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# LaTeX output of figures/figures.tex
+figures/*.aux
+figures/*.log
+figures/*.pdf
+figures/*.synctex.gz
+
+# Lean: build output and the downloaded packages, Mathlib among them
+lean/.lake/

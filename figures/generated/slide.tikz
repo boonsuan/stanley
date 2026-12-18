@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[tile]  at (-1.320,0.000) {$a$};
+  \node[mtile]  at (-0.660,0.000) {$x$};
+  \node[tile]  at (0.000,0.000) {$y$};
+  \node[tile]  at (0.660,0.000) {$b$};
+  \node[tile]  at (1.320,0.000) {$c$};
+  \node[tile]  at (-1.320,-0.720) {$b$};
+  \node[tile]  at (-0.660,-0.720) {$c$};
+  \node[tile]  at (0.000,-0.720) {$a$};
+  \node[mtile]  at (0.660,-0.720) {$x$};
+  \node[tile]  at (1.320,-0.720) {$y$};
+  \node[tile]  at (5.080,0.000) {$a$};
+  \node[tile,forced]  at (5.740,0.000) {$y$};
+  \node[mtile]  at (6.400,0.000) {$x$};
+  \node[tile]  at (7.060,0.000) {$b$};
+  \node[tile]  at (7.720,0.000) {$c$};
+  \node[tile]  at (5.080,-0.720) {$b$};
+  \node[tile]  at (5.740,-0.720) {$c$};
+  \node[mtile]  at (6.400,-0.720) {$x$};
+  \node[tile,forced]  at (7.060,-0.720) {$a$};
+  \node[tile]  at (7.720,-0.720) {$y$};
+  \draw[flow] (2.05,-0.36)--(4.35,-0.36) node[midway,above=1pt,font=\small] {slide $x$};
+  \node[left,font=\small] at (-1.75,0) {$\Wa$};
+  \node[left,font=\small] at (-1.75,-0.72) {$\Wb$};
+  \node[right,font=\small] at (8.15,0) {violates $x<y$};
+  \node[right,font=\small] at (8.15,-0.72) {violates $a<x$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+[project]
+name = "stanley-switch"
+version = "0.1.0"
+description = "Code for the paper \"An injection for Stanley's inequality\": the switch, the injection, the test for its image, and exhaustive checks on small posets"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["stanley_switch"]

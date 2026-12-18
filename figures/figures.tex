@@ -1,0 +1,84 @@
+% The eight figures of "An injection for Stanley's inequality", on their own.
+%
+%   python -m figures.make_figures      (from the top folder; writes generated/)
+%   cd figures && pdflatex figures.tex
+%
+% The class, the fonts, the macros, and the TikZ styles below are copies of
+% those in the preamble of the paper, so that the figures look here as they
+% do there.  If one of them changes in the paper, change it here as well.
+\documentclass[12pt]{amsart}
+\usepackage[letterpaper,textwidth=425pt,textheight=648pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns.meta}
+
+\newcommand{\Wa}{G}                     % the word with x in position k-1
+\newcommand{\Wb}{H}                     % the word with x in position k+1
+
+% PGF ends every circle and every rounded rectangle with a "move to" that
+% starts no line. Some PDF viewers draw a dot there, for example at the
+% center of a circled letter. We drop a final "move to" just before a path
+% is written to the PDF; nothing else about the path changes.
+\makeatletter
+\def\ssw@stop{\ssw@stop}% end marker; it is never executed
+\def\ssw@add#1{\toks@\expandafter{\the\toks@#1}}
+\def\ssw@loop#1#2#3{%
+  \ifx#1\ssw@stop\else
+    \expandafter\ssw@add\expandafter{\ssw@pend}%
+    \def\ssw@pend{#1{#2}{#3}}\let\ssw@kind#1%
+    \expandafter\ssw@loop
+  \fi}
+\def\ssw@strip{%
+  \begingroup
+  \pgfsyssoftpath@getcurrentpath\ssw@path
+  \toks@{}\let\ssw@pend\pgfutil@empty\let\ssw@kind\relax
+  \expandafter\ssw@loop\ssw@path\ssw@stop{}{}%
+  \ifx\ssw@kind\pgfsyssoftpath@movetotoken\else
+    \expandafter\ssw@add\expandafter{\ssw@pend}%
+  \fi
+  \edef\ssw@path{\the\toks@}%
+  \pgfsyssoftpath@setcurrentpath\ssw@path
+  \endgroup}
+\let\ssw@invoke\pgfsyssoftpath@invokecurrentpath
+\def\pgfsyssoftpath@invokecurrentpath{\ssw@strip\ssw@invoke}
+\makeatother
+
+% One style for all figures: letters are tiles, marked letters are shaded
+% with a heavy border, the blank is an empty dashed tile.
+\tikzset{
+  tile/.style={draw=black,line width=0.5pt,fill=white,minimum width=6mm,
+    minimum height=6mm,inner sep=0pt,outer sep=0pt,rounded corners=0.7pt,
+    text height=1.4ex,text depth=0.3ex,font=\normalsize},
+  mtile/.style={tile,fill=black!22,line width=1pt},
+  btile/.style={tile,densely dashed},
+  forced/.style={double,double distance=1pt,minimum width=5.2mm,minimum height=5.2mm},
+  hatch/.style={pattern={Lines[angle=45,distance=3.2pt,line width=0.5pt]},pattern color=black!60},
+  dots/.style={pattern={Dots[distance=3.4pt,radius=0.5pt]}},
+  lab/.style={text height=1.4ex,text depth=0.3ex,inner sep=1pt},
+  pinhead/.style={draw=black,line width=1pt,fill=black!22,circle,inner sep=0pt,
+    minimum size=4.6mm,text height=1.4ex,text depth=0.3ex},
+  flow/.style={-{Stealth[length=5.5pt,width=4.5pt]},line width=0.6pt},
+}
+
+\newcommand{\showfigure}[3]{% number in the paper, file name, description
+  \begin{center}
+  \input{generated/#2.tikz}
+  \end{center}
+  \begin{center}
+  \small Figure~#1 (\texttt{#2}). #3
+  \end{center}
+  \clearpage}
+
+\pagestyle{empty}
+\begin{document}
+\thispagestyle{empty}
+\showfigure{1}{slide}{The slide fails.}
+\showfigure{2}{example}{The running example.}
+\showfigure{3}{diamond}{The switch on the running example.}
+\showfigure{4}{coords}{Coordinates in the running example.}
+\showfigure{5}{test}{The test for the image in the running example.}
+\showfigure{6}{grid}{What the defect counts in the running example.}
+\showfigure{7}{plot}{Two missed pairs and their certificate graphs.}
+\showfigure{8}{rank}{The injection for the rank inequality.}
+\end{document}
