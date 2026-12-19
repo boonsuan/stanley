@@ -1,7 +1,9 @@
 # An injection for Stanley's inequality: Lean formalization
 
 This folder contains a formalization, in Lean 4 with Mathlib, of Sections 2
-to 7 of the paper *An injection for Stanley's inequality*: the switch, the
+to 7 of the paper
+[*An injection for Stanley's inequality*](https://hexagonmath.org/2612.03961):
+the switch, the
 Switch Lemma, the injection Φ with the test for its image, and Stanley's
 inequality as a consequence (Sections 2 to 4); the cases of equality
 (Section 5); the description of the missed pairs without the switch, the

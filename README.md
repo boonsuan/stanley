@@ -1,7 +1,8 @@
 # An injection for Stanley's inequality: code
 
-This repository contains the programs that accompany the paper *An
-injection for Stanley's inequality*. It has four parts:
+This repository contains the programs that accompany the paper
+[*An injection for Stanley's inequality*](https://hexagonmath.org/2612.03961).
+It has four parts:
 
 - a small Python package, `stanley_switch`, with the switch, the injection,
   and the test for its image;
