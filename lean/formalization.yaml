@@ -28,8 +28,9 @@ classification:
 
 sources:
   - title: "An injection for Stanley's inequality"
+    id: "https://hexagonmath.org/2612.03961"
     type: paper
-    location: "Unpublished manuscript, version of December 18, 2026"
+    location: "Hexagon, hexagon:2612.03961v1 (version of December 18, 2026)"
     relationship: formalizes
     note: >-
       Sections 2 to 7: Definitions 2.1, 2.3, 4.1, and 6.1, Lemmas 2.2 and 6.2, Theorem 2.5
